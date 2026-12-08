@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import DownloadButtons from "@/components/DownloadButtons";
 import Faq from "@/components/Faq";
 import { FAQ_ITEMS } from "@/lib/faq";
-import { SITE_URL } from "@/lib/constants";
+import { SITE_URL, SITE_DESCRIPTION } from "@/lib/constants";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -13,17 +14,17 @@ const FEATURES = [
   {
     title: "Escrow-locked payments",
     description:
-      "Funds move into escrow the moment a deal is made and stay locked until the buyer confirms delivery — so no one can walk away with both the money and the item.",
+      "Funds move into escrow when a deal is funded and stay locked until the buyer confirms delivery or a dispute is resolved.",
   },
   {
-    title: "Live delivery tracking",
+    title: "Delivery milestone tracking",
     description:
-      "Follow every step of a delivery in real time, right down to a live countdown on your iOS Lock Screen and Dynamic Island.",
+      "Follow each delivery milestone as it updates, including on your iOS Lock Screen and Dynamic Island.",
   },
   {
-    title: "Ghanaian payment rails",
+    title: "Payments through Moolre",
     description:
-      "Fund and withdraw with Moolre (cards, bank transfer) or MTN Mobile Money — the payment methods people in Ghana already use.",
+      "Fund and withdraw through Moolre, using the payment methods it supports.",
   },
   {
     title: "PIN, Face ID & 2FA",
@@ -33,7 +34,7 @@ const FEATURES = [
   {
     title: "Real-time status updates",
     description:
-      "Wallet balances, transaction status, and escrow lifecycle events update instantly over a live connection — no refreshing, no guessing.",
+      "Wallet balances, transaction status, and escrow lifecycle events update in real time over a live connection — no refreshing, no guessing.",
   },
   {
     title: "Verified identities",
@@ -46,17 +47,17 @@ const STEPS = [
   {
     title: "Agree & fund escrow",
     description:
-      "Buyer and seller agree on an item and price. The buyer funds the deal through Padlok using Moolre or MTN MoMo — the money is locked, not sent to the seller yet.",
+      "Buyer and seller agree on an item and price. The buyer funds the deal through Padlok using Moolre. The money is held in escrow, not sent to the seller yet.",
   },
   {
     title: "Track the delivery",
     description:
-      "The seller ships or hands over the item while the buyer follows progress live, right from the Lock Screen on iOS.",
+      "The seller ships or hands over the item while the buyer follows delivery milestones as they update, including from the Lock Screen on iOS.",
   },
   {
     title: "Confirm & release funds",
     description:
-      "Once the buyer confirms the item arrived as described, Padlok releases the escrowed funds to the seller instantly.",
+      "Once the buyer confirms the item arrived as described, funds are released to the seller after confirmation and applicable security checks.",
   },
 ];
 
@@ -75,8 +76,7 @@ const softwareAppJsonLd = {
   operatingSystem: "iOS, Android",
   applicationCategory: "FinanceApplication",
   url: SITE_URL,
-  description:
-    "Padlok is a peer-to-peer escrow app for Ghana. Buyers lock funds until delivery is confirmed, sellers get paid the moment the deal is done.",
+  description: SITE_DESCRIPTION,
   offers: {
     "@type": "Offer",
     price: "0",
@@ -119,12 +119,13 @@ export default function Home() {
               Public beta &middot; iOS &amp; Android
             </span>
             <h1>
-              Buy and sell online in Ghana <span className="accent">without getting scammed.</span>
+              Buy and sell online in Ghana <span className="accent">with more protection.</span>
             </h1>
             <p className="lead">
-              Padlok locks a buyer&rsquo;s payment in escrow until delivery is
-              confirmed, so sellers ship with confidence and buyers never pay
-              for something that never shows up.
+              Padlok keeps the payment in escrow until delivery is confirmed.
+              Sellers can see the money is secured before they ship, and
+              buyers release it only once the item arrives as agreed. If
+              something goes wrong, either side can raise a dispute.
             </p>
             <DownloadButtons variant="inline" />
             <p className="hero-note">
@@ -133,16 +134,16 @@ export default function Home() {
 
             <div className="hero-stats">
               <div className="hero-stat">
-                <b>100%</b>
-                <span>Funds held in escrow</span>
+                <b>Escrow</b>
+                <span>Payment held until delivery is confirmed</span>
               </div>
               <div className="hero-stat">
-                <b>2</b>
-                <span>Local payment rails</span>
+                <b>Moolre</b>
+                <span>Our secure payments partner</span>
               </div>
               <div className="hero-stat">
                 <b>24/7</b>
-                <span>Live delivery tracking</span>
+                <span>Dispute support</span>
               </div>
             </div>
           </div>
@@ -169,7 +170,6 @@ export default function Home() {
       <div className="trust-strip">
         <div className="container">
           <span>Moolre</span>
-          <span>MTN Mobile Money</span>
           <span>Built for Ghana</span>
           <span>Secure by design</span>
         </div>
@@ -180,10 +180,10 @@ export default function Home() {
         <div className="container">
           <div className="section-head centered">
             <span className="eyebrow">How it works</span>
-            <h2>Three steps to a scam-proof deal</h2>
+            <h2>Three steps to a safer deal</h2>
             <p>
-              Padlok sits between buyer and seller so money only moves when
-              both sides have held up their end.
+              Payment is held in escrow, so money only moves once the deal
+              is confirmed.
             </p>
           </div>
           <div className="steps">
@@ -195,6 +195,20 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <p
+            style={{
+              textAlign: "center",
+              marginTop: "2rem",
+              fontSize: "0.9rem",
+            }}
+          >
+            <Link
+              href="/how-escrow-works"
+              style={{ color: "var(--color-primary)", fontWeight: 600 }}
+            >
+              Read the full guide
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -205,8 +219,8 @@ export default function Home() {
             <span className="eyebrow">Features</span>
             <h2>Everything a safe transaction needs</h2>
             <p>
-              Built natively for iOS with real-time updates, so every party
-              always knows exactly where a deal stands.
+              Built for iOS with real-time status updates, so both sides can
+              see where a deal stands.
             </p>
           </div>
           <div className="features-grid">
@@ -226,10 +240,9 @@ export default function Home() {
           <div className="security-wrap">
             <div>
               <span className="eyebrow">Security</span>
-              <h2>Your money and your identity, locked down</h2>
+              <h2>Built to protect your money and your identity</h2>
               <p style={{ marginTop: "1rem", marginBottom: "2rem" }}>
-                Padlok handles real money, so security isn&rsquo;t an
-                afterthought &mdash; it&rsquo;s layered into every screen.
+                Security is built into every screen.
               </p>
               <div className="security-list">
                 <div className="security-item">

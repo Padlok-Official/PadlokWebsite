@@ -1,43 +1,56 @@
 import type { Metadata } from "next";
+import { pageSocialMetadata } from "@/lib/metadata";
+
+const TITLE = "Terms & Conditions";
+const DESCRIPTION =
+  "The terms and conditions governing use of Padlok's escrow service, including fees, disputes, prohibited items, and account termination.";
+const PATH = "/terms";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions",
-  description:
-    "The terms and conditions governing use of Padlok's escrow service, including fees, disputes, prohibited items, and account termination.",
-  alternates: { canonical: "/terms" },
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PATH },
+  ...pageSocialMetadata({ title: TITLE, description: DESCRIPTION, path: PATH }),
 };
 
 export default function TermsPage() {
   return (
     <article className="legal-page">
       <h1>Terms &amp; Conditions</h1>
-      <p className="updated">Effective: 1 September 2025</p>
+      <p className="updated">
+        Last updated: 6 December 2026
+        <br />
+        Effective: 1 September 2025
+      </p>
 
       <p>
         These Terms &amp; Conditions govern your use of Padlok, a
-        peer-to-peer escrow app for buying and selling in Ghana. By creating
-        an account or using Padlok, you agree to these terms.
+        peer-to-peer escrow app for buying and selling in Ghana, provided by
+        PADLOCK TECHNOLOGIES LTD. By creating an account or using Padlok, you
+        agree to these terms.
       </p>
 
-      <h2>Escrow Service</h2>
+      <h2 id="escrow">Escrow</h2>
       <p>
-        Padlok holds a buyer&rsquo;s funds in escrow until the item is
-        delivered and the buyer confirms receipt, at which point funds are
-        released to the seller. Funds are not paid out to the seller before
-        confirmation, and the buyer cannot recall funds already released.
+        A buyer&rsquo;s payment is held in escrow until the item is delivered
+        and the buyer confirms receipt. Funds are then released to the seller
+        after confirmation and applicable security checks. If there is a
+        problem with the item, the buyer should raise a dispute in the app
+        before confirming receipt, and the funds stay frozen while it is
+        reviewed. Once funds are released, the buyer cannot recall them.
       </p>
 
       <h2>Fees</h2>
       <p>
         A platform fee applies to escrow transactions. Deposit and
-        withdrawal fees vary by payment method (Moolre or MTN Mobile
-        Money) and are shown before you confirm any transaction.
+        withdrawal fees depend on the payment method and are shown before
+        you confirm any transaction.
       </p>
 
       <h2>Disputes</h2>
       <p>
-        Either party may raise a dispute within the applicable dispute
-        window if an item is not delivered as described. Resolution
+        Either party may raise a dispute in the app before funds are
+        released if an item is not delivered as described. Resolution
         timelines depend on the buyer and seller&rsquo;s verification tier,
         and Padlok may request evidence from either party before releasing
         or refunding escrowed funds.
@@ -67,7 +80,7 @@ export default function TermsPage() {
       <h2>Contact</h2>
       <p>
         Questions about these terms can be sent to{" "}
-        <a href="mailto:hello@padlokit.com">hello@padlokit.com</a>.
+        <a href="mailto:info@padlokit.com">info@padlokit.com</a>.
       </p>
     </article>
   );

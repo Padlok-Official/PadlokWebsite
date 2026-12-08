@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CONTACT_EMAIL, SOCIAL } from "@/lib/constants";
+import { SOCIAL } from "@/lib/constants";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -15,8 +15,8 @@ export default function Footer() {
               <span>Padlok</span>
             </div>
             <p>
-              Secure escrow payments for buying and selling in Ghana. Your
-              money stays locked until the deal is done.
+              Escrow for buying and selling in Ghana. Payment is held until
+              delivery is confirmed.
             </p>
           </div>
 
@@ -24,16 +24,19 @@ export default function Footer() {
             <h4>Product</h4>
             <ul>
               <li>
-                <a href="#how-it-works">How it works</a>
+                <Link href="/#how-it-works">How it works</Link>
               </li>
               <li>
-                <a href="#features">Features</a>
+                <Link href="/how-escrow-works">How escrow works</Link>
               </li>
               <li>
-                <a href="#security">Security</a>
+                <Link href="/#features">Features</Link>
               </li>
               <li>
-                <a href="#download">Download</a>
+                <Link href="/#security">Security</Link>
+              </li>
+              <li>
+                <Link href="/#download">Download</Link>
               </li>
             </ul>
           </div>
@@ -42,10 +45,13 @@ export default function Footer() {
             <h4>Company</h4>
             <ul>
               <li>
-                <a href="#faq">FAQ</a>
+                <Link href="/#faq">FAQ</Link>
               </li>
               <li>
-                <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
+                <Link href="/fees">Fees</Link>
+              </li>
+              <li>
+                <Link href="/contact">Contact &amp; Support</Link>
               </li>
             </ul>
           </div>
@@ -67,7 +73,9 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>&copy; {year} Padlok. All rights reserved.</span>
+          <span>
+            &copy; {year} PADLOCK TECHNOLOGIES LTD. All rights reserved.
+          </span>
           <div className="footer-socials">
             <a href={SOCIAL.twitter} target="_blank" rel="noopener noreferrer">
               Twitter / X

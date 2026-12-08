@@ -1,18 +1,24 @@
 import type { Metadata } from "next";
+import { pageSocialMetadata } from "@/lib/metadata";
 import Link from "next/link";
 
+const TITLE = "Privacy Policy";
+const DESCRIPTION =
+  "How Padlok collects, uses, secures, and shares information — including identity verification, payment data, and our no-third-party-sharing commitment.";
+const PATH = "/policy-and-privacy";
+
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description:
-    "How Padlok collects, uses, secures, and shares information — including identity verification, payment data, and our no-third-party-sharing commitment.",
-  alternates: { canonical: "/policy-and-privacy" },
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PATH },
+  ...pageSocialMetadata({ title: TITLE, description: DESCRIPTION, path: PATH }),
 };
 
 export default function PolicyAndPrivacyPage() {
   return (
     <article className="legal-page">
       <h1>Privacy Policy</h1>
-      <p className="updated">Last updated: 7 July 2026</p>
+      <p className="updated">Last updated: 6 December 2026</p>
 
       <nav className="toc" aria-label="Table of contents">
         <h2>On this page</h2>
@@ -34,10 +40,10 @@ export default function PolicyAndPrivacyPage() {
 
       <h2 id="overview">Overview</h2>
       <p>
-        Padlok is a peer-to-peer escrow app that lets people in Ghana buy and
-        sell with confidence: a buyer&rsquo;s payment is held in escrow until
-        delivery is confirmed, and the seller is paid the moment the deal is
-        done. This Privacy Policy explains what information we collect to run
+        Padlok is a peer-to-peer escrow app, provided by PADLOCK TECHNOLOGIES
+        LTD, that lets people in Ghana buy and sell with more confidence: a buyer&rsquo;s payment is held in escrow until
+        delivery is confirmed, and funds are released to the seller after
+        confirmation and applicable security checks. This Privacy Policy explains what information we collect to run
         that service, how we use and protect it, and who &mdash; if anyone
         &mdash; we share it with.
       </p>
@@ -86,9 +92,8 @@ export default function PolicyAndPrivacyPage() {
         </li>
       </ul>
       <p>
-        These documents are only reviewed by staff with the specific
-        <code>verify_kyc</code> permission on our internal admin system, and
-        every access is recorded in an audit log.
+        These documents are only reviewed by authorised staff, and access is
+        logged.
       </p>
 
       <h3>Payment &amp; financial information</h3>
@@ -115,10 +120,11 @@ export default function PolicyAndPrivacyPage() {
         Your password and app PIN are stored as one-way hashes and verified
         server-side &mdash; we cannot read them back. If you enable
         two-factor authentication, we store the encrypted TOTP secret and
-        one-time recovery codes. Face ID / Touch ID processing happens
-        entirely on your device via Apple&rsquo;s Secure Enclave &mdash;
-        Padlok only ever receives a &ldquo;biometric enabled&rdquo; flag,
-        never your face or fingerprint data.
+        one-time recovery codes. Face ID / Touch ID unlock happens entirely
+        on your device via Apple&rsquo;s Secure Enclave. Padlok only receives
+        a &ldquo;biometric enabled&rdquo; flag, never your Face ID or Touch
+        ID data. This is separate from the selfie you provide for identity
+        verification, described above.
       </p>
 
       <h3>Device &amp; technical information</h3>
@@ -126,10 +132,10 @@ export default function PolicyAndPrivacyPage() {
         Device type and OS version, app version, a push-notification token
         (used only to deliver notifications to your device), and security
         audit logs of account activity such as logins and PIN attempts. Your
-        IP address is processed transiently for rate-limiting and fraud
-        prevention (e.g. blocking repeated failed login/PIN attempts) &mdash;
-        it is not linked to your profile for marketing or analytics purposes,
-        and is not retained outside of short-lived security logs.
+        IP address is processed transiently for security and fraud
+        prevention &mdash; it is not linked to your profile for marketing or
+        analytics purposes, and is not retained outside of short-lived
+        security logs.
       </p>
 
       <h3>Communications</h3>
@@ -153,7 +159,7 @@ export default function PolicyAndPrivacyPage() {
       <ul>
         <li>Operate escrow, wallet, and withdrawal functionality</li>
         <li>Verify your identity and prevent fraud</li>
-        <li>Process deposits and withdrawals through Moolre or MTN Mobile Money</li>
+        <li>Process deposits and withdrawals through Moolre</li>
         <li>Send account, security, and transaction notifications</li>
         <li>Investigate and resolve disputes between buyers and sellers</li>
         <li>Maintain security logs and detect suspicious activity</li>
@@ -171,7 +177,7 @@ export default function PolicyAndPrivacyPage() {
       </p>
       <ul>
         <li>
-          <strong>Payment processors</strong> (Moolre, MTN Mobile Money)
+          <strong>Payment processors</strong> (Moolre)
           receive only the data required to complete a specific deposit,
           withdrawal, or payment.
         </li>
@@ -213,12 +219,10 @@ export default function PolicyAndPrivacyPage() {
         <li>Data is encrypted in transit (TLS) and at rest</li>
         <li>Passwords and PINs are stored as one-way hashes, never in plain text</li>
         <li>Login tokens are stored in your device&rsquo;s secure Keychain, not app storage</li>
-        <li>Biometric data never leaves your device</li>
+        <li>Face ID / Touch ID data never leaves your device</li>
         <li>
-          Staff access to identity and financial data is role-based &mdash;
-          only permissions like <code>verify_kyc</code> or{" "}
-          <code>view_users</code> unlock specific views &mdash; and every
-          admin action is written to an audit log
+          Staff access to identity and financial data is restricted to
+          authorised personnel and is logged
         </li>
       </ul>
 
@@ -265,7 +269,7 @@ export default function PolicyAndPrivacyPage() {
       <p>
         Questions about this policy, or requests relating to your data, can
         be sent to our data protection officer at{" "}
-        <a href="mailto:hello@padlokit.com">hello@padlokit.com</a>. If you
+        <a href="mailto:info@padlokit.com">info@padlokit.com</a>. If you
         are not satisfied with our response, you may also contact Ghana&rsquo;s
         Data Protection Commission.
       </p>

@@ -2,10 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 
 const NAV_LINKS = [
-  { href: "#how-it-works", label: "How it works" },
-  { href: "#features", label: "Features" },
-  { href: "#security", label: "Security" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#features", label: "Features" },
+  { href: "/#security", label: "Security" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 export default function Header() {
@@ -20,14 +20,14 @@ export default function Header() {
           <ul className="nav-links">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
-                <a href={link.href}>{link.label}</a>
+                <Link href={link.href}>{link.label}</Link>
               </li>
             ))}
           </ul>
           <div className="nav-cta">
-            <a href="#download" className="btn btn-primary">
+            <Link href="/#download" className="btn btn-primary">
               Download
-            </a>
+            </Link>
           </div>
         </nav>
       </div>

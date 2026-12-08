@@ -50,7 +50,7 @@ export default function TwitterImage() {
               letterSpacing: -1.5,
             }}
           >
-            Buy and sell online without getting scammed.
+            Buy and sell online in Ghana with more protection.
           </div>
           <div
             style={{

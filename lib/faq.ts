@@ -2,12 +2,12 @@ export const FAQ_ITEMS = [
   {
     question: "What is Padlok?",
     answer:
-      "Padlok is a peer-to-peer escrow app built for buying and selling in Ghana. When you buy something, your payment is locked in escrow instead of going straight to the seller. The seller only gets paid once you confirm the item was delivered as agreed, and you get your money back if it wasn't.",
+      "Padlok is a peer-to-peer escrow app built for buying and selling in Ghana. When a buyer pays, the payment is held in escrow instead of going straight to the seller. The seller is paid after the buyer confirms the item was delivered as agreed and applicable security checks are complete. If something goes wrong, either side can raise a dispute, and the funds stay frozen while it is reviewed.",
   },
   {
-    question: "How does escrow protect me from online scams?",
+    question: "How does escrow protect buyers and sellers?",
     answer:
-      "Instead of paying a stranger directly and hoping the item arrives, you fund a Padlok escrow. The seller can see the money is secured, which builds trust to ship, and you keep control of the funds until you confirm delivery. Neither side can walk away with both the money and the item.",
+      "Instead of paying a stranger directly and hoping the item arrives, the buyer funds a Padlok escrow. The seller can see the payment is secured, so they can ship with confidence, and the funds are not released until the buyer confirms delivery. If something goes wrong, either side can raise a dispute. Escrow reduces the risk of scams but doesn't remove it, so always check the item and the other person before you confirm.",
   },
   {
     question: "Is Padlok on the App Store or Google Play?",
@@ -27,7 +27,7 @@ export const FAQ_ITEMS = [
   {
     question: "What payment methods does Padlok support?",
     answer:
-      "Padlok supports Moolre (cards and bank transfers) and MTN Mobile Money (MoMo), so both buyers and sellers can fund and withdraw using the payment methods already common in Ghana.",
+      "Padlok uses Moolre for funding and withdrawals. Available methods are shown in the app before you confirm a transaction.",
   },
   {
     question: "How is my account secured?",
@@ -35,8 +35,8 @@ export const FAQ_ITEMS = [
       "Every session is protected by a PIN, with optional Face ID or Touch ID unlock. Sensitive actions like withdrawals also support two-factor authentication (TOTP), and your login tokens are stored in the device Keychain rather than app storage that other apps could read.",
   },
   {
-    question: "Can I track my delivery in real time?",
+    question: "Can I follow my delivery progress?",
     answer:
-      "Yes. Padlok shows live delivery progress, and on iOS you can follow a delivery from the Lock Screen or Dynamic Island without opening the app.",
+      "Yes. Padlok shows delivery milestones as they update, and on iOS you can follow them from the Lock Screen or Dynamic Island without opening the app.",
   },
 ] as const;

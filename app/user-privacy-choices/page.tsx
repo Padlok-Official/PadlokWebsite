@@ -1,19 +1,25 @@
 import type { Metadata } from "next";
+import { pageSocialMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/constants";
 
+const TITLE = "Your Privacy Choices";
+const DESCRIPTION =
+  "Manage your data with Padlok: access, correct, export, or delete your information, control notifications and biometrics, and see our no-sell, no-share commitment.";
+const PATH = "/user-privacy-choices";
+
 export const metadata: Metadata = {
-  title: "Your Privacy Choices",
-  description:
-    "Manage your data with Padlok: access, correct, export, or delete your information, control notifications and biometrics, and see our no-sell, no-share commitment.",
-  alternates: { canonical: "/user-privacy-choices" },
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PATH },
+  ...pageSocialMetadata({ title: TITLE, description: DESCRIPTION, path: PATH }),
 };
 
 export default function UserPrivacyChoicesPage() {
   return (
     <article className="legal-page">
       <h1>Your Privacy Choices</h1>
-      <p className="updated">Last updated: 6 July 2026</p>
+      <p className="updated">Last updated: 6 December 2026</p>
 
       <p>
         This page explains the choices you have over your information on
@@ -49,7 +55,8 @@ export default function UserPrivacyChoicesPage() {
 
       <h2>Delete your account &amp; data</h2>
       <p>
-        You can request account deletion by contacting{" "}
+        You can delete your account from within the Padlok app, in your
+        account settings. If you can&rsquo;t access the app, email{" "}
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Because
         Padlok handles escrow payments, some transaction and identity
         verification records must be retained for a period afterward to meet
@@ -68,7 +75,7 @@ export default function UserPrivacyChoicesPage() {
       <h2>Biometric unlock &amp; PIN</h2>
       <p>
         Face ID / Touch ID unlock is opt-in and can be turned off anytime
-        from Security settings in the app. Your biometric data is never sent
+        from Security settings in the app. Your Face ID / Touch ID data is never sent
         to Padlok &mdash; it is processed entirely on your device by Apple.
       </p>
 
